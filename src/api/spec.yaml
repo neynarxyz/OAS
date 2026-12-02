@@ -6,7 +6,7 @@ info:
     url: https://neynar.com/
   description: The Neynar API allows you to interact with the Farcaster protocol among other things. See the [Neynar docs](https://docs.neynar.com/reference) for more details.
   title: Neynar API
-  version: 3.188.0
+  version: 3.189.0
 servers:
   - url: https://api.neynar.com
 security:
@@ -13179,6 +13179,9 @@ components:
       properties:
         active:
           type: boolean
+        advanced_signatures:
+          description: Whether deliveries are signed with a timestamp. When true, X-Neynar-Signature is `t=<unix seconds>,v1=<hex>` and the HMAC-SHA512 is computed over `<unix seconds>,<raw body>`.
+          type: boolean
         created_at:
           format: date-time
           type: string
@@ -13266,6 +13269,9 @@ components:
       type: object
     WebhookPostReqBody:
       properties:
+        advanced_signatures:
+          description: Sign deliveries with a timestamp so receivers can reject replayed webhooks. X-Neynar-Signature becomes `t=<unix seconds>,v1=<hex>` instead of the bare signature. Defaults to false.
+          type: boolean
         name:
           type: string
         subscription:
@@ -13279,6 +13285,9 @@ components:
       type: object
     WebhookPutReqBody:
       properties:
+        advanced_signatures:
+          description: Sign deliveries with a timestamp so receivers can reject replayed webhooks. X-Neynar-Signature becomes `t=<unix seconds>,v1=<hex>` instead of the bare signature. Leaves the current setting unchanged when omitted.
+          type: boolean
         name:
           type: string
         subscription:
