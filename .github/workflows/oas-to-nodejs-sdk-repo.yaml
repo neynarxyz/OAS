@@ -56,9 +56,7 @@ jobs:
           cd nodejs-sdk
 
           # Update OAS submodule over public HTTPS (no SSH key in this job)
-          git config submodule.oas.url https://github.com/neynarxyz/OAS.git
-          git submodule sync oas
-          git submodule update --remote oas
+          git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --remote oas
 
           # Set Git config using OAS commit author
           git config user.name "$AUTHOR_NAME (via Neynar CI Bot)"
